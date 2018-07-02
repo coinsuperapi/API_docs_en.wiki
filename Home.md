@@ -1162,20 +1162,20 @@ POST
             "timestamp":1500000000000,
             "result":[
                 {
-                  "symbol": "BTC/USD",						//Trade Pair
-                  "quantityMin": "0.00100000000",			 //Minimum Transaction Quantity
-                  "quantityMax": "5000.00000000000",		 //Maximum Transaction Quantity
-                  "priceMin": "0.00100000000",				//Minimum Transaction Price
-                  "priceMax": "9999.00000000000",			//Maximum Transaction Price
-                  "deviationRatio": "0.3"				    //Maximum Deviation Ratio in Transaction Price
+                  "symbol": "BTC/USD",				//Trade Pair
+                  "quantityMin": "0.00100000000",		//Minimum Transaction Quantity
+                  "quantityMax": "5000.00000000000",		//Maximum Transaction Quantity
+                  "priceMin": "0.00100000000",			//Minimum Transaction Price
+                  "priceMax": "9999.00000000000",		//Maximum Transaction Price
+                  "deviationRatio": "0.3"			//Maximum Deviation Ratio in Transaction Price
             	},
               	{
-                  "symbol": "ETH/BTC",						//Trade Pair
-                  "quantityMin": "0.00001000000",			 //Minimum Transaction Quantity
-                  "quantityMax": "8000.00000000000",		 //Maximum Transaction Quantity
-                  "priceMin": "0.00001000000",				//Minimum Transaction Price
-                  "priceMax": "8000.00000000000",			//Maximum Transaction Price
-                  "deviationRatio": "0.3"					//Maximum Deviation Ration in Transaction Price
+                  "symbol": "ETH/BTC",				//Trade Pair
+                  "quantityMin": "0.00001000000",		//Minimum Transaction Quantity
+                  "quantityMax": "8000.00000000000",		//Maximum Transaction Quantity
+                  "priceMin": "0.00001000000",			//Minimum Transaction Price
+                  "priceMax": "8000.00000000000",		//Maximum Transaction Price
+                  "deviationRatio": "0.3"			//Maximum Deviation Ration in Transaction Price
             	},
                   ...
              ]
@@ -1190,6 +1190,7 @@ POST
 ## Contact Us
 
 ```
-You can join the API communication QQ group 472488338 with comment of API + your coinsuper account email.
+You can join the API communication QQ group 472488338 with comment of API + your coinsuper 
+account email.
 ```
 
