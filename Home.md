@@ -27,7 +27,7 @@ Update Log
 
 #### API Specifications
 
-- Access using HTTP.
+- Access using HTTPS.
 - All API requests are made as REST POST requests.
 - Bodies of POST requests should be formatted as JSON.
 - Return values will be formatted in JSON.
