@@ -20,7 +20,7 @@ Update Log
 ## 1. General Information
 
 
-#### API Request URI
+#### API Request URI Prefix
 
 - API Request URI Prefix: https://api.coinsuper.com
 - API Request URI example(Personal Asset Information): https://api.coinsuper.com/api/v1/asset/userAssetInfo
