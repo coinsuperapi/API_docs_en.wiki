@@ -981,7 +981,7 @@ POST
 | --------- | --------- | ---------------- |
 | symbol    | Yes       | Trade Pair       |
 | num       | Yes       | Data Point Count |
-
+| range     | No        | Kline range(available values:5min,15min,30min,1hour,6hour,12hour,1day),default value:5min |
  Response Pararmeters: 
 
 | Parameter | Description   |
