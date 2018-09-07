@@ -464,7 +464,7 @@ Request Sample：
     "data":{
             "timestamp":1500000000000,
             "result":{
-                        "orderNo":2134123412
+                        "orderNo":"2134123412"
                      }
            }
 }
@@ -514,7 +514,7 @@ Request Sample：
         "sign":"sdfsdfa1231231sdfsdfsd"        // MD5 Signature
     },
     "data":{
-        "orderNo"：12341235123412           //  Order Number
+        "orderNo": "12341235123412"           //  Order Number
     }
 }
 ```
@@ -605,7 +605,7 @@ Request Sample：
             "timestamp":1500000000123,
             "result":[ 
                         {
-                            "orderNo":123412313,                 //Order Number
+                            "orderNo":"123412313",                 //Order Number
                             "action":"SELL",                     //Order Type
                             "orderType":"MKT",                   //Order Subtype  
                             "priceLimit":"0.00000000",           //Price Limit
@@ -705,7 +705,7 @@ POST
             "timestamp":1500000000,
             "result":[
                         { 
-                                    "orderNo":213412341,                       //Order Number
+                                    "orderNo":"213412341",                       //Order Number
                                     "priceLimit": "0.00000000",                //Price Limit
                                     "quantity": "1.00000000",                  //Order Quantity
                                     "symbol":"ETC/BTC",                        //Trade Pair
