@@ -43,7 +43,7 @@ Sample JSON POST Body:
     "common":{
         "accesskey" : "1900000109",            // Personal Accesskey
         "sign":"sdfsdfa1231231sdfsdfsd"        // MD5 Encrypted Secret Key
-        "timestamp":1500000000000,        //UTC Time (Milliseconds)
+        "timestamp":"1500000000000",        //UTC Time (Milliseconds)
     },
     "data":{
         ......                                //Data Specific to Request
@@ -59,7 +59,7 @@ Sample JSON Response:
         "code":"1000",    // Status Code
         "msg":"success",    // Message Corresponding With Status Code
         "data":{
-                    "timestamp":1500000000000, //System UTC Time (Milliseconds)
+                    "timestamp":"1500000000000", //System UTC Time (Milliseconds)
                     "result":{
                                 ....
                              }                  //Returned Data Specific to Request
@@ -143,7 +143,7 @@ Complete Request Body :
   "common":{	
     "accesskey":"zhangsan",
     "sign":"acd1761b47fb5d65c1ef9e644adba4fc",
-    "timestamp":1500000000000
+    "timestamp":"1500000000000"
   },
   "data":{
     "symbol":"BTC/USD",
@@ -272,7 +272,7 @@ Request Sample：
 {
     "common":{
         "accesskey" : "1900000109",            // Accesskey
-        "timestamp": 1500000000000,            // Timestamp
+        "timestamp": "1500000000000",            // Timestamp
         "sign":"sdfsdfa1231231sdfsdfsd"        // MD5 Signature
     },
     "data":{
@@ -289,20 +289,20 @@ Request Sample：
     "msg":"success",
     "data":{
 
-            "timestamp":1500000000000,
+            "timestamp":"1500000000000",
             "result":{
-                        "userNo":12345,
+                        "userNo":"12345",
                         "email":"demouser@demo.domain",
                         "asset"{
                                 "USD":
                                     {
-                                        "total":123,
-                                        "available": 12
+                                        "total":"123",
+                                        "available": "12"
                                     },
                                 "BTC": 
                                     {
-                                        "total":1234,
-                                        "available": 123
+                                        "total":"1234",
+                                        "available": "123"
                                     }
                                 ...
                              }
@@ -338,17 +338,17 @@ POST
 | Parameter  | Mandatory | Description                              |
 | ---------- | --------- | ---------------------------------------- |
 | symbol     | Yes       | Transaction Pair Symbol                  |
-| priceLimit | Yes       | Price Limit                              |
+| priceLimit | Yes       | Price Limit(String type)                 |
 | orderType  | Yes       | Order Type MKT- "Market Price"，LMT- "Limit Price" |
-| quantity   | Yes       | Buy Quantity                             |
-| amount     | Yes       | Amount                                   |
+| quantity   | Yes       | Buy Quantity(String type)                |
+| amount     | Yes       | Amount(String type)                      |
 
 ```
 Explanation：
-1. If order type is LMT, the API will use "priceLimit" and "quantity". "amount" should be equal 
-to 0 and will not be used.
-2. If order type is MKT, the API will only use "amount". "priceLimit' and "quantity" should be 0 
-and will not be used.
+1. If order type is LMT, the API will use "priceLimit" and "quantity". "amount" should be 
+equal to "0" and will not be used.
+2. If order type is MKT, the API will only use "amount". "priceLimit' and "quantity" should 
+be "0" and will not be used.
 ```
 
  Response Parameters: 
@@ -365,15 +365,15 @@ Request Sample：
 {
     "common":{
         "accesskey" : "1900000109",            // Accesskey
-        "timestamp": 1500000000000,            // Timestamp
+        "timestamp": "1500000000000",            // Timestamp
         "sign":"sdfsdfa1231231sdfsdfsd"        // MD5 Signature
     },
     "data":{
         "orderType"："LMT",
         "symbol":"ETC/BTC",
-        "priceLimit":12345.67, 
-        "amount":0,
-        "quantity":2.34
+        "priceLimit":"12345.67", 
+        "amount":"0",
+        "quantity":"2.34"
     }
 }
 ```
@@ -385,7 +385,7 @@ Request Sample：
     "code":"1000",
     "msg":"success",
     "data":{
-            "timestamp":1500000000000,
+            "timestamp":"1500000000000",
             "result":{
                         "orderNo":"2134123412" 
                      }
@@ -418,14 +418,14 @@ POST
 | Parameter  | Mandatory | Description                              |
 | ---------- | --------- | ---------------------------------------- |
 | symbol     | Yes       | Transaction Pair Symbol                  |
-| priceLimit | Yes       | Price Limit                              |
+| priceLimit | Yes       | Price Limit(String type)                 |
 | orderType  | Yes       | Order Type MKT- "Market Price"，LMT- "Limit Price" |
-| quantity   | Yes       | Buy Quantity                             |
-| amount     | Yes       | Amount                                   |
+| quantity   | Yes       | Buy Quantity(String type)                |
+| amount     | Yes       | Amount(String type)                      |
 
 ```
 Explanation：
-1. For sell orders, "amount" should be equal to 0.
+1. For sell orders, "amount" should be equal to "0".
 ```
 
  Response Pararmeters: 
@@ -442,15 +442,15 @@ Request Sample：
 {
     "common":{
         "accesskey" : "1900000109",            // Accesskey
-        "timestamp": 1500000000000,            // Timestamp
+        "timestamp": "1500000000000",            // Timestamp
         "sign":"sdfsdfa1231231sdfsdfsd"        // MD5 Signature
     },
     "data":{
         "orderType"："LMT",
         "symbol":"ETC/BTC",
-        "priceLimit":12345.67, 
-        "amount":0,
-        "quantity":2.34
+        "priceLimit":"12345.67", 
+        "amount":"0",
+        "quantity":"2.34"
     }
 }
 ```
@@ -462,7 +462,7 @@ Request Sample：
     "code":"1000",
     "msg":"success",
     "data":{
-            "timestamp":1500000000000,
+            "timestamp":"1500000000000",
             "result":{
                         "orderNo":"2134123412"
                      }
@@ -510,7 +510,7 @@ Request Sample：
 {
     "common":{
         "accesskey" : "1900000109",            // Accesskey
-        "timestamp": 1500000000000,            // Timestamp
+        "timestamp": "1500000000000",            // Timestamp
         "sign":"sdfsdfa1231231sdfsdfsd"        // MD5 Signature
     },
     "data":{
@@ -526,7 +526,7 @@ Request Sample：
     "code":"1000",
     "msg":"success",
     "data":{
-            "timestamp":1500000000000,
+            "timestamp":"1500000000000",
             "result":{
                         "operate":"success"
                      }
@@ -586,7 +586,7 @@ Request Sample：
 {
     "common":{
         "accesskey" : "1900000109",            // Accesskey
-        "timestamp": 1500000000000,            // Timestamp
+        "timestamp": "1500000000000",            // Timestamp
         "sign":"sdfsdfa1231231sdfsdfsd"        // MD5 Signature
     },
     "data":{
@@ -602,7 +602,7 @@ Request Sample：
     "code":"1000",
     "msg":"success",
     "data":{
-            "timestamp":1500000000123,
+            "timestamp": "1500000000"123,
             "result":[ 
                         {
                             "orderNo":"123412313",                 //Order Number
@@ -615,8 +615,8 @@ Request Sample：
                             "amount":"0.00000000",               //Order Amount
                             "amountRemaining":"0.00000000",      //Remaining Amount
                             "fee":"0.00000000",                  //Transaction Fee
-                            "utcUpdate":1500000000000,           //Timestamp of Last Transaction
-                            "utcCreate":1500000000000,           //Timestamp of Order Creation
+                            "utcUpdate":"1500000000000",           //Timestamp of Last Transaction
+                            "utcCreate":"1500000000000",           //Timestamp of Order Creation
                             "state":"CANCEL"                  //Order Status
                         },
                         ...
@@ -685,7 +685,7 @@ POST
 {
     "common":{
         "accesskey" : "1900000109",            // Accesskey
-        "timestamp": 1500000000000,            // Timestamp
+        "timestamp": "1500000000000",            // Timestamp
         "sign":"sdfsdfa1231231sdfsdfsd"        // MD5 Signature
     },
     "data":{
@@ -702,7 +702,7 @@ POST
     "code":1000,
     "msg":"success",
     "data":{
-            "timestamp":1500000000,
+            "timestamp": "1500000000",
             "result":[
                         { 
                                     "orderNo":"213412341",                       //Order Number
@@ -711,7 +711,7 @@ POST
                                     "symbol":"ETC/BTC",                        //Trade Pair
                                     "action":"SELL",                           //Order Type
                                     "orderType":"MKT",                         //Order subtype
-                                    "fee":0.23,                                //Transaction Fee  
+                                    "fee":"0.23",                                //Transaction Fee  
                                     "quantityRemaining": "0.00000000",         //Quantity Remaining
                                     "amount": "0.00000000",                    //Amount
                                     "amountRemaining": "0.00000000",           //Amount Remaining
@@ -722,7 +722,7 @@ POST
                                                     "matchType":"PASSIVE",        //Transaction Type
                                                     "price": "0.00213640",        //Transaction Price
                                                     "volume": "0.42220000",       //Transaction Volume
-                                                    "utcDeal":123123412           //Transaction Timestamp
+                                                    "utcDeal":"123123412"           //Transaction Timestamp
                                                 },
                                                 ...
                                             ]    
@@ -775,12 +775,12 @@ POST
 {
 	"common":{
 		"accesskey" : "1900000109", // Access Key
-		"timestamp": 1500000000000, // Timestamp
+		"timestamp": "1500000000000", // Timestamp
 		"sign":"sdfsdfa1231231sdfsdfsd" // MD5 Signature
 	},
 	"data":{
 		"symbol":"ETC/BTC", // Trade Pair
-	"num":1000 // Number of Results
+	"num":"1000" // Number of Results
 	}
 }
 ```
@@ -792,7 +792,7 @@ POST
 	"code":"1000",
 	"msg":"success",
 	"data":{
-		"timestamp":1500000000000,
+		"timestamp":"1500000000000",
 		"result":[
 			"1603147161792831491",
 			"1603147093327106049",
@@ -848,7 +848,7 @@ POST
 {
     "common":{
         "accesskey" : "1900000109",            // Accesskey
-        "timestamp": 1500000000000,            // Timestamp
+        "timestamp": "1500000000000",            // Timestamp
         "sign":"sdfsdfa1231231sdfsdfsd"        // MD5 Signature
     },
     "data":{
@@ -864,7 +864,7 @@ POST
     "code":"1000",
     "msg":"success",
     "data":{
-        "timestamp":1500000000000,
+        "timestamp":"1500000000000",
         "result":{
                     "asks":[
                         {
@@ -929,12 +929,12 @@ POST
 {
     "common":{
         "accesskey" : "1900000109",            // Accesskey
-        "timestamp": 1500000000000,            // Timestamp
+        "timestamp": "1500000000000",            // Timestamp
         "sign":"sdfsdfa1231231sdfsdfsd"        // MD5 Signature
     },
     "data":{
         "symbol":"ETC/BTC",                  //  Trade Pair
-        "num":50                             //  Number of Results
+        "num":"50"                             //  Number of Results
     }
 }
 ```
@@ -946,7 +946,7 @@ POST
     "code":"1000",
     "msg":"success",
     "data":{
-        "timestamp":1500000000000,
+        "timestamp":"1500000000000",
         "result":{
                     "asks":[{"limitPrice":"123.00000000","quantity":"161.1300"},...],
                     "bids":[{"limitPrice":"86.06000000","quantity":"0.7800"},..],
@@ -977,10 +977,10 @@ POST
 
  Request Pararmeters: 
 
-| Parameter | Mandatory | Description      |
-| --------- | --------- | ---------------- |
-| symbol    | Yes       | Trade Pair       |
-| num       | Yes       | Data Point Count |
+| Parameter | Mandatory | Description                              |
+| --------- | --------- | ---------------------------------------- |
+| symbol    | Yes       | Trade Pair                               |
+| num       | Yes       | Data Point Count                         |
 | range     | No        | Kline range(available values:5min,15min,30min,1hour,6hour,12hour,1day),default value:5min |
  Response Pararmeters: 
 
@@ -1000,12 +1000,12 @@ POST
 {
     "common":{
         "accesskey" : "1900000109",            // Accesskey
-        "timestamp": 1500000000000,            // Timestamp
+        "timestamp": "1500000000000",            // Timestamp
         "sign":"sdfsdfa1231231sdfsdfsd"        // MD5 Signature
     },
     "data":{
         "symbol":"ETC/BTC",                  //  Trade Piar
-        "num":300                            //  Data Points
+        "num":"300"                            //  Data Points
     }
 }
 ```
@@ -1017,7 +1017,7 @@ POST
     "code":"1000",
     "msg":"success",
     "data":{
-            "timestamp":1500000000000,
+            "timestamp":"1500000000000",
             "result":[
                             {
                               "close": "0.00205900",
@@ -1025,7 +1025,7 @@ POST
                               "low": "0.00205340",
                               "open": "0.00205660",
                               "volume": "100.1218",
-                              "timestamp": 1500000000000
+                              "timestamp": "1500000000000"
                             },
                             ...
                       ]
@@ -1076,7 +1076,7 @@ POST
 {
     "common":{
         "accesskey" : "1900000109",            // Accesskey
-        "timestamp": 1500000000000,            // Timestamp
+        "timestamp": "1500000000000",            // Timestamp
         "sign":"sdfsdfa1231231sdfsdfsd"        // MD5 Signature
     },
     "data":{
@@ -1092,13 +1092,13 @@ POST
     "code":"1000",
     "msg":"success",
     "data":{
-            "timestamp":1500000000000,
+            "timestamp":"1500000000000",
             "result":[
                   {
                   "price": "0.00212320",
                   "tradeType": "SELL",
                   "volume": "0.3499",
-                  "timestamp": 1500000000000
+                  "timestamp": "1500000000000"
                   },
                   ...
              ]
@@ -1149,7 +1149,7 @@ POST
 {
     "common":{
         "accesskey" : "1900000109",            // Access Key
-        "timestamp": 1500000000000,            // Timestamp
+        "timestamp": "1500000000000",            // Timestamp
         "sign":"sdfsdfa1231231sdfsdfsd"        // MD5 Signature
     },
   "data":{
@@ -1165,7 +1165,7 @@ POST
     "code":"1000",
     "msg":"success",
     "data":{
-            "timestamp":1500000000000,
+            "timestamp":"1500000000000",
             "result":[
                 {
                   "symbol": "BTC/USD",				//Trade Pair
