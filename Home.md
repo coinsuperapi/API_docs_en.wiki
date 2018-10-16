@@ -674,7 +674,6 @@ POST
 | fee               | Transaction Fee                          |
 | state             | Order Status  UNDEAL:Not Executed，PARTDEAL:Partially Executed，DEAL:Order Complete，CANCEL: Canceled |
 | matchType         | Transaction Type：PASSIVE-Passive Match，ACTIVE-Active Match |
-| dealNo            | Transaction Number                       |
 | symbol            | Trade Pair                               |
 | detail            | Detailed Transaction Information         |
 | utcDeal           | Timestamp of Transaction                 |
@@ -718,7 +717,6 @@ POST
                                     "state":"DEAL",                            //Order Status
                                     "detail":[
                                                 {
-                                                    "dealNo":1584778236014006273, //Transaction ID
                                                     "matchType":"PASSIVE",        //Transaction Type
                                                     "price": "0.00213640",        //Transaction Price
                                                     "volume": "0.42220000",       //Transaction Volume
