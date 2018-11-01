@@ -536,7 +536,77 @@ Request Sample：
 
 ------
 
-##### 2.4 Return Order List
+##### 2.4 批量取消委托
+
+ 功能描述: 
+
+用户取消委托单
+
+ 请求路径: 
+
+```
+/api/v1/order/batchCancel
+```
+
+ 请求方式: 
+
+```
+POST
+```
+
+ 请求参数: 
+
+| 字段名     | 填写类型 | 描述       |
+| ------- | ---- | -------- |
+| orderNo | 必填   | 要取消的委托单号 |
+
+ 响应参数: 
+
+| 字段名       | 描述                           |
+| --------- | ---------------------------- |
+| timestamp | 系统时间戳(毫秒数)                   |
+| result    | 返回结果                         |
+| operate   | 操作结果 : success-成功，failure-失败 |
+
+ 请求示例： 
+
+```
+{
+    "common":{
+        "accesskey" : "1900000109",            // 通行证
+        "timestamp": "1500000000000",            // 时间戳
+        "sign":"sdfsdfa1231231sdfsdfsd"        // MD5加密签名
+    },
+    "data":{
+        "orderNoList":"1612930403329875969,1612930403329875970"           //  委托单号
+    }
+}
+```
+
+ 返回示例: 
+
+```
+{
+    "code":"1000",
+    "msg":"success",
+    "data":{
+            "timestamp":"1500000000000",
+            "result":{
+                        "failResultList": [
+                            {
+                                "errMsg": "orderNo is invalid",
+                                "orderNo": "1612930403329875969"
+                            }
+                        ],
+                        "successNoList": ["1612930403329875970"]
+                     }
+            }
+}
+```
+
+------
+
+##### 2.5 Return Order List
 
  Description: 
 
@@ -628,7 +698,7 @@ Request Sample：
 
 ------
 
-##### 2.5 Return Detailed Order List
+##### 2.6 Return Detailed Order List
 
  Description: 
 
@@ -735,7 +805,7 @@ POST
 
 ------
 
-##### 2.6 Pending Order List
+##### 2.7 Pending Order List
 
  Description: 
 
@@ -802,6 +872,219 @@ POST
 ```
 
 ------
+
+##### 2.8 查询个人历史委托单列表
+
+ 功能描述: 
+
+请求个人历史委托单列表
+
+ 请求路径: 
+
+```
+/api/v1/order/history
+```
+
+ 请求方式: 
+
+```
+POST
+```
+
+ 请求参数: 
+
+| 字段名          | 填写类型 | 描述                                      |
+| ------------ | ---- | --------------------------------------- |
+| symbol       | 必填   | 交易对                                     |
+| utcStart     | 必填   | 查询开始时间(查询下单时间≥该时间的委托单，毫秒时间戳)            |
+| utcEnd       | 非必填  | 查询结束时间(查询下单时间≤该时间的委托单，毫秒时间戳)            |
+| startOrderNo | 非必填  | 起始委托单号（查询结果中不含该单号的数据，不传则表示查第一页数据）       |
+| withTrade    | 非必填  | 是否需要返回对应委托单的交易明细（true-返回，false-不返回（小写）） |
+| size         | 非必填  | 查询条数(取值范围暂定为1~100)                      |
+
+ 响应参数: 
+
+| 字段名               | 描述                                       |
+| ----------------- | ---------------------------------------- |
+| timestamp         | 时间戳(毫秒数)                                 |
+| result            | 返回结果                                     |
+| orderNo           | 委托单号                                     |
+| action            | 买卖类型 SELL-卖，BUY-买                        |
+| orderType         | 委托单类型 MKT-市价，LMT-限价                      |
+| priceLimit        | 委托价格                                     |
+| priceAverage      | 成交均价                                     |
+| state             | 委托单状态  UNDEAL:未成交，PARTDEAL:部分成交，DEAL:完全成交，CANCEL: 已撤销 |
+| quantity          | 委托数量                                     |
+| quantityRemaining | 剩余数量                                     |
+| amount            | 委托金额                                     |
+| amountRemaining   | 剩余金额                                     |
+| fee               | 手续费                                      |
+| symbol            | 交易对                                      |
+| utcUpdate         | 最后成交时间戳(毫秒级)                             |
+| utcCreate         | 委托时间戳(毫秒级)                               |
+| detail            | 交易明细                                     |
+| matchType         | 匹配类型：PASSIVE-被动匹配，ACTIVE-主动匹配            |
+| dealNo            | 交易单号                                     |
+| volume            | 成交数量                                     |
+| price             | 交易价格                                     |
+| utcDeal           | 交易时间戳(毫秒级)                               |
+
+ 请求示例： 
+
+```
+{
+    "common":{
+        "accesskey" : "1900000109",            // 通行证
+        "timestamp": "1500000000000",            // 时间戳
+        "sign":"sdfsdfa1231231sdfsdfsd"        // MD5加密签名
+    },
+    "data":{
+        "symbol":"ETC/BTC",                    //  交易对
+      	"utcStart":"1536818874583",            //  起始委托单号
+      	"withTrade":"true"                     //  是否需要返回对应委托单的交易明细
+    }
+}
+```
+
+ 返回示例: 
+
+```
+{
+    "code":"1000",
+    "msg":"success",
+    "data":{
+            "timestamp":1500000000123,
+            "result":[ 
+                        {
+                            "orderNo":"123412313",                 //委托订单号
+                            "action":"SELL",                     //买卖类型  
+                            "orderType":"MKT",                   //委托单类型
+                            "priceAverage": "0.00000000",
+                            "priceLimit":"0.00000000",           //委托价格
+                            "symbol":"ETC/BTC",                  //交易对
+                            "quantity" :"0.00010000",            //委托数量
+                            "quantityRemaining":"0.00010000",    //剩余数量
+                            "amount":"0.00000000",               //委托金额
+                            "amountRemaining":"0.00000000",      //剩余金额
+                            "fee":"0.00000000",                  //手续费
+                            "utcUpdate":"1500000000000",           //最后成交时间
+                            "utcCreate":"1500000000000",           //委托时间
+                            "state":"CANCEL",                  //委托单状态
+                            "detail": [
+                                  {
+                                      "dealNo": "234234114241",
+                                      "matchType": "ACTIVE",
+                                      "price": "0.00001000",
+                                      "utcDeal": "1500000000000",
+                                      "volume": "1.4266"
+                                  },
+                                  {
+                                      "dealNo": "24234212312",
+                                      "matchType": "PASSIVE",
+                                      "price": "0.00001000",
+                                      "utcDeal": "1500000000000",
+                                      "volume": "0.00001000"
+                                  }
+                              ],
+                        },
+                        ...
+
+                    ]
+            }
+}
+```
+
+##### 2.9 查询个人历史成交列表
+
+ 功能描述: 
+
+请求个人历史成交列表
+
+ 请求路径: 
+
+```
+/api/v1/order/tradeHistory
+```
+
+ 请求方式: 
+
+```
+POST
+```
+
+ 请求参数: 
+
+| 字段名         | 填写类型 | 描述                                       |
+| ----------- | ---- | ---------------------------------------- |
+| utcStart    | 必填   | 查询开始时间(查询下单时间≥该时间的委托单，毫秒时间戳)             |
+| symbol      | 非必填  | 交易对                                      |
+| utcEnd      | 非必填  | 查询结束时间(查询下单时间≤该时间的委托单，毫秒时间戳)             |
+| startDealNo | 非必填  | 起始交易单号（查询结果中不包含该单号的数据，不传则表示查第一页数据）       |
+| size        | 非必填  | 查询条数（若最后一条数据和第size+1条数据的dealNo相同，则会将第size+1条数据一起返回，此时返回结果条数为size+1） |
+
+ 响应参数: 
+
+| 字段名       | 描述                            |
+| --------- | ----------------------------- |
+| timestamp | 时间戳(毫秒数)                      |
+| result    | 返回结果                          |
+| orderNo   | 委托单号                          |
+| action    | 买卖类型 SELL-卖，BUY-买             |
+| orderType | 委托单类型 MKT-市价，LMT-限价           |
+| symbol    | 交易对                           |
+| matchType | 匹配类型：PASSIVE-被动匹配，ACTIVE-主动匹配 |
+| dealNo    | 交易单号                          |
+| volume    | 成交数量                          |
+| price     | 交易价格                          |
+| utcDeal   | 交易时间戳(毫秒级)                    |
+
+ 请求示例： 
+
+```
+{
+    "common":{
+        "accesskey" : "1900000109",            // 通行证
+        "timestamp": "1500000000000",            // 时间戳
+        "sign":"sdfsdfa1231231sdfsdfsd"        // MD5加密签名
+    },
+    "data":{
+        "symbol":"ETC/BTC",                    //  交易对
+      	"utcStart":"1536818874583",            //  起始委托单号
+      	"withTrade":"true"                     //  是否需要返回对应委托单的交易明细
+    }
+}
+```
+
+ 返回示例: 
+
+```
+{
+    "code":"1000",
+    "msg":"success",
+    "data":{
+            "timestamp": "1500000000",
+            "result":[ 
+                        {
+                          "dealNo":"12312312312312",    //交易单号
+                          "symbol": "BTC/USD",          //交易对
+                          "matchType":"PASSIVE",        //匹配类型
+                          "orderNo":"32423412412",      //委托单号
+                          "orderType":"MKT",            //匹配类型
+                          "action":"SELL",              //买卖类型
+                          "price": "0.00213640",        //交易价格
+                          "volume": "0.42220000",       //成交数量
+                          "utcDeal": "123123412"        //交易时间
+                        },
+                        ...
+
+                    ]
+            }
+}
+```
+
+------
+
+
 
 #### 3.Quotes
 
