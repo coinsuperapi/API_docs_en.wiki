@@ -994,11 +994,11 @@ Request Sample：
 }
 ```
 
-##### 2.9 Query Personal Order History
+##### 2.9 Query Personal Trade History
 
   Description: 
 
-Request Personal Order History
+Request Personal Trade History
 
   Endpoint Path:  
 
