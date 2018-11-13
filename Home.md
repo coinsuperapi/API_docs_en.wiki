@@ -197,7 +197,7 @@ Complete Request Body :
 ### List of API Endpoints
 
 ```
-1. User Asset Queries
+1.User Asset Queries
 
 1.1 Personal Asset Information
 
@@ -209,17 +209,23 @@ Complete Request Body :
 
 2.3 Cancel Order
 
-2.4 Return Order List
+2.4 Batch Cancellation of Orders
 
-2.5 Return Order Details
+2.5 Return Order List
 
-2.6 Pending Order List
+2.6 Return Detailed Order List
 
-3. Quotes
+2.7 Pending Order List
 
-3.1 Detailed Market Quotes (Top 10%)
+2.8 Query Personal Order History
 
-3.2 Detailed Market Quotes (Top 1-50)
+2.9 Query Personal Trade History
+
+3.Quotes
+
+3.1 Detailed Market Quote (10%)
+
+3.2 Detailed Market Quote (1-50)
 
 3.3 Real Time Price Quotes
 
