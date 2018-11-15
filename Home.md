@@ -158,6 +158,7 @@ Complete Request Body :
 | ----------- | ---------------------------------------- |
 | 1000        | success                                  |
 | 1001        | asynchronous success                     |
+| 2000        | system upgrading                         |
 | 2001        | system internal error                    |
 | 2002        | interface is unavailability              |
 | 2003        | request is too frequently                |
