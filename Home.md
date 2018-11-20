@@ -750,7 +750,7 @@ POST
 | orderType         | Order Sub-type MKT-Market Price，LMT-Limit Price |
 | fee               | Transaction Fee                          |
 | state             | Order Status  UNDEAL:Not Executed，PARTDEAL:Partially Executed，DEAL:Order Complete，CANCEL: Canceled |
-| matchType         | Transaction Type：PASSIVE-Passive Match，ACTIVE-Active Match |
+| matchType         | Transaction Type：MAKER-Passive Match，TAKER-Active Match |
 | symbol            | Trade Pair                               |
 | detail            | Detailed Transaction Information         |
 | utcDeal           | Timestamp of Transaction                 |
@@ -794,7 +794,7 @@ POST
                                     "state":"DEAL",                            //Order Status
                                     "detail":[
                                                 {
-                                                    "matchType":"PASSIVE",        //Transaction Type
+                                                    "matchType":"MAKER",        //Transaction Type
                                                     "price": "0.00213640",        //Transaction Price
                                                     "volume": "0.42220000",       //Transaction Volume
                                                     "utcDeal":"123123412"           //Transaction Timestamp
