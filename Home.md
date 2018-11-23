@@ -98,7 +98,7 @@ below.
 
 ```
 
-Signature Generation
+[Get API Keys](https://www.coinsuper.com/setting/apiCenter)
 
 ##### Signature Generation Method 
 
@@ -564,16 +564,16 @@ POST
  Request Parameters:
 
 | Parameter | Mandatory | Description            |
-| ---------- | ---------- | ---------------------- |
-| orderNo    | Yes   | Order Number to Cancel |
+| --------- | --------- | ---------------------- |
+| orderNo   | Yes       | Order Number to Cancel |
 
 Response Parameters:
 
-| Parameter | Description                                         |
-| ---------- | --------------------------------------------------- |
-| timestamp  | System Timestamp (ms)                               |
-| result     | Return Result                                       |
-| operate    | Result Description : "success" or "failure" |
+| Parameter | Description                              |
+| --------- | ---------------------------------------- |
+| timestamp | System Timestamp (ms)                    |
+| result    | Return Result                            |
+| operate   | Result Description : "success" or "failure" |
 
  Request Sample： 
 
@@ -749,6 +749,7 @@ POST
 | action            | Order Type (Buy/Sell)                    |
 | orderType         | Order Sub-type MKT-Market Price，LMT-Limit Price |
 | fee               | Transaction Fee                          |
+| feeCurrency       | Transaction Fee Currency                 |
 | state             | Order Status  UNDEAL:Not Executed，PARTDEAL:Partially Executed，DEAL:Order Complete，CANCEL: Canceled |
 | matchType         | Transaction Type：MAKER-Passive Match，TAKER-Active Match |
 | symbol            | Trade Pair                               |
@@ -794,10 +795,12 @@ POST
                                     "state":"DEAL",                            //Order Status
                                     "detail":[
                                                 {
-                                                    "matchType":"MAKER",        //Transaction Type
-                                                    "price": "0.00213640",        //Transaction Price
-                                                    "volume": "0.42220000",       //Transaction Volume
-                                                    "utcDeal":"123123412"           //Transaction Timestamp
+                                        "matchType":"MAKER",        //Transaction Type
+                                         "price": "0.00213640",        //Transaction Price
+                                         "volume": "0.42220000",       //Transaction Volume
+                                         "utcDeal":"123123412",        //Transaction Timestamp
+                                         "fee":"0.01",                //fee
+                                         "feeCurrency":"BTC"          //fee currency
                                                 },
                                                 ...
                                             ]    
@@ -900,41 +903,42 @@ POST
 
 Request Parameters: 
 
-| Parameter   | Mandatory     | Description                                                  |
-| ------------ | -------- | ------------------------------------------------------------ |
-| symbol       | Yes | Trade Pair                                                   |
-| utcStart     | Yes | Query Start Time (≤ order creation time in the results, timestamps in ms) |
-| utcEnd       | NO | Query End Time ( ≥ order creation time in the results, timestamps in ms) |
-| startOrderNo | NO | Start Order Number (Its data are excluded from the query results. If it is not passed, the first page of data will be queried. ) |
-| withTrade    | NO | Return the Transaction Details of Corresponding Orders or Not (true-Return, false-Not Return (in lower case)) |
-| size         | NO | Number of Results (temporarily limited to 1-100)             |
+| Parameter    | Mandatory | Description                              |
+| ------------ | --------- | ---------------------------------------- |
+| symbol       | Yes       | Trade Pair                               |
+| utcStart     | Yes       | Query Start Time (≤ order creation time in the results, timestamps in ms) |
+| utcEnd       | NO        | Query End Time ( ≥ order creation time in the results, timestamps in ms) |
+| startOrderNo | NO        | Start Order Number (Its data are excluded from the query results. If it is not passed, the first page of data will be queried. ) |
+| withTrade    | NO        | Return the Transaction Details of Corresponding Orders or Not (true-Return, false-Not Return (in lower case)) |
+| size         | NO        | Number of Results (temporarily limited to 1-100) |
 
  Response Parameters: 
 
-| Parameter        | Description                                                  |
-| ----------------- | ------------------------------------------------------------ |
-| timestamp         | Timestamp (ms)                                               |
-| result            | Return Result                                                |
-| orderNo           | Order No.                                                    |
-| action            | Order Type SELL-Sell/BUY-Buy                                 |
-| orderType         | Order Sub-type  MKT-Market Price, LMT-Limit Price            |
-| priceLimit        | Price Limit                                                  |
-| priceAverage      | Average Transaction Price                                    |
+| Parameter         | Description                              |
+| ----------------- | ---------------------------------------- |
+| timestamp         | Timestamp (ms)                           |
+| result            | Return Result                            |
+| orderNo           | Order No.                                |
+| action            | Order Type SELL-Sell/BUY-Buy             |
+| orderType         | Order Sub-type  MKT-Market Price, LMT-Limit Price |
+| priceLimit        | Price Limit                              |
+| priceAverage      | Average Transaction Price                |
 | state             | Order State  UNDEAL: Not Executed，PARTDEAL: Partially Executed，DEAL: Order Complete，CANCEL: Cancelled |
-| quantity          | Order Quantity                                               |
-| quantityRemaining | Remaining Quantity                                           |
-| amount            | Order Amount                                                 |
-| amountRemaining   | Remaining Amount                                             |
-| fee               | Transaction Fee                                              |
-| symbol            | Trade Pair                                                   |
-| utcUpdate         | Timestamp of Last Transaction (ms)                           |
-| utcCreate         | Timestamp on Order Creation (ms)                             |
-| detail            | Transaction Details                                          |
+| quantity          | Order Quantity                           |
+| quantityRemaining | Remaining Quantity                       |
+| amount            | Order Amount                             |
+| amountRemaining   | Remaining Amount                         |
+| fee               | Transaction Fee                          |
+| feeCurrency       | Transaction Fee Currency                 |
+| symbol            | Trade Pair                               |
+| utcUpdate         | Timestamp of Last Transaction (ms)       |
+| utcCreate         | Timestamp on Order Creation (ms)         |
+| detail            | Transaction Details                      |
 | matchType         | Transaction Type: PASSIVE-Passive Match，ACTIVE-Active Match |
-| dealNo            | Transaction Number                                           |
-| volume            | Transaction Volume                                                     |
-| price             | Transaction Price                                            |
-| utcDeal           | Transaction Timestamp (ms)                                   |
+| dealNo            | Transaction Number                       |
+| volume            | Transaction Volume                       |
+| price             | Transaction Price                        |
+| utcDeal           | Transaction Timestamp (ms)               |
 
 Request Sample： 
 
@@ -983,14 +987,18 @@ Request Sample：
                                       "matchType": "ACTIVE",
                                       "price": "0.00001000",
                                       "utcDeal": "1500000000000",
-                                      "volume": "1.4266"
+                                      "volume": "1.4266",
+								   "fee":"0.01",
+                                      "feeCurrency":"BTC"
                                   },
                                   {
                                       "dealNo": "24234212312",
                                       "matchType": "PASSIVE",
                                       "price": "0.00001000",
                                       "utcDeal": "1500000000000",
-                                      "volume": "0.00001000"
+                                      "volume": "0.00001000",
+                                      "fee":"0.01",
+                                      "feeCurrency":"BTC"
                                   }
                               ],
                         },
@@ -1021,29 +1029,31 @@ POST
 
 Request Parameters: 
 
-| FieldName   | Mandatory | Description                                                  |
-| ----------- | ---------- | ------------------------------------------------------------ |
-| utcStart    | Yes   | Query Start Time (≤ order creation time in the results, timestamps in ms) |
-| symbol      | NO   | Trade Pair                                                   |
-| utcEnd      | NO   | Query End Time ( ≥ order creation time in the results, timestamps in ms) |
-| startDealNo | NO   | Start Transaction Number (Its data are excluded from the query results. If it is not passed, the first page of data will be queried.) |
-| size        | NO   | Number of Results (When the last result has the same order number as the size+1 result, return the size+1 result and show size+1 results) |
+| FieldName   | Mandatory | Description                              |
+| ----------- | --------- | ---------------------------------------- |
+| utcStart    | Yes       | Query Start Time (≤ order creation time in the results, timestamps in ms) |
+| symbol      | NO        | Trade Pair                               |
+| utcEnd      | NO        | Query End Time ( ≥ order creation time in the results, timestamps in ms) |
+| startDealNo | NO        | Start Transaction Number (Its data are excluded from the query results. If it is not passed, the first page of data will be queried.) |
+| size        | NO        | Number of Results (When the last result has the same order number as the size+1 result, return the size+1 result and show size+1 results) |
 
 Response Parameters: 
 
-| Parameter | Description                                                  |
-| ---------- | ------------------------------------------------------------ |
-| timestamp  | Timestamp (ms)                                               |
-| result     | Return Result                                                |
-| orderNo    | Order Number                                                 |
-| action     | Order Type SELL-Sell/BUY-Buy                                 |
-| orderType  | Order Sub-type  MKT-Market Price, LMT-Limit Price            |
-| symbol     | Trade Pair                                                   |
-| matchType  | Transaction Type: PASSIVE-Passive Match，ACTIVE-Active Match |
-| dealNo     | Transaction Number                                           |
-| volume     | Transaction Volume                                           |
-| price      | Transaction Price                                            |
-| utcDeal    | Transaction Timestamp (ms)                                   |
+| Parameter   | Description                              |
+| ----------- | ---------------------------------------- |
+| timestamp   | Timestamp (ms)                           |
+| result      | Return Result                            |
+| orderNo     | Order Number                             |
+| action      | Order Type SELL-Sell/BUY-Buy             |
+| orderType   | Order Sub-type  MKT-Market Price, LMT-Limit Price |
+| symbol      | Trade Pair                               |
+| matchType   | Transaction Type: PASSIVE-Passive Match，ACTIVE-Active Match |
+| dealNo      | Transaction Number                       |
+| volume      | Transaction Volume                       |
+| price       | Transaction Price                        |
+| fee         | Transaction Fee                          |
+| feeCurrency | Transaction Fee Currency                 |
+| utcDeal     | Transaction Timestamp (ms)               |
 
  Request Sample： 
 
@@ -1080,7 +1090,9 @@ Response Parameters:
                           "action":"SELL",              //Order Type
                           "price": "0.00213640",        //Transaction Price
                           "volume": "0.42220000",       //Transaction Volume
-                          "utcDeal": "123123412"        //Transaction Time
+                          "utcDeal": "123123412",       //Transaction Time
+                          "fee":"0.01",				   //fee
+                          "feeCurrency":"BTC"			//fee currency
                         },
                         ...
 
