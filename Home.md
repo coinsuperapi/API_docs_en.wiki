@@ -1438,10 +1438,10 @@ POST
 | timestamp      | Timestamp                                |
 | result         | Results                                  |
 | symbol         | Trade Pair                               |
-| quantityMin    | Minimum Transaction Quantity             |
-| quantityMax    | Maximum Transaction Quantity             |
-| priceMin       | Minimum Transaction Price                |
-| priceMax       | Maximum Transaction Price                |
+| quantityMin    | Minimum Transaction Quantity(e.g.The quantityMin of "BTC/USD" is the minimum quantity of BTC)             |
+| quantityMax    | Maximum Transaction Quantity(e.g.The quantityMax of "BTC/USD" is the maximum quantity of BTC)             |
+| priceMin       | Minimum Transaction Price(e.g.The priceMin of "BTC/USD" is the minimum quantity of USD)|
+| priceMax       | Maximum Transaction Price(e.g.The priceMax of "BTC/USD" is the maximum quantity of USD)|
 | deviationRatio | Maximum Deviation Ratio in Transaction Price |
 
  Request Sample： 
