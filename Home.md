@@ -10,10 +10,10 @@ Exchange API is an interface provided by Coinsuper for external developers.
 
 Update Log
 
-| Version   | modify date | comment               | Author  |
-| --------- | ----------- | --------------------- | ------- |
-| v1.0.1(R) | 20180626    | Create document       | liyong  |
-| v1.0.1(R) | 20180627    | Translated to English | joelchi |
+| Version   | modify date | comment                       | Author |
+| --------- | ----------- | ----------------------------- | ------ |
+| v1.0.1(R) | 20180626    | Create Document               | liyong |
+| v1.0.2(R) | 20190215    | Interface Category Adjustment | liyong |
 
 ------
 
@@ -196,52 +196,634 @@ Complete Request Body :
 
 ## 2. API Endpoint Details
 
-### List of API Endpoints
+### Interface Grouping and Rate Limiting
 
-```
-1.User Asset Queries
-
-1.1 Personal Asset Information
-
-2. Transactions
-
-2.1 Place a Buy Order
-
-2.2 Place a Sell Order
-
-2.3 Cancel Order
-
-2.4 Batch Cancellation of Orders
-
-2.5 Return Order List
-
-2.6 Return Detailed Order List
-
-2.7 Pending Order List
-
-2.8 Query Personal Order History
-
-2.9 Query Personal Trade History
-
-3.Quotes
-
-3.1 Detailed Market Quote (10%)
-
-3.2 Detailed Market Quote (1-50)
-
-3.3 Real Time Price Quotes
-
-3.4 Real-Time Transaction Quotes
-
-3.5 Supported Currency Pairs List
-
-```
+| Interface Grouping | Containing Interface                     | Rate Limiting Values |
+| ------------------ | ---------------------------------------- | -------------------- |
+| 1. Market Data     | Detailed Market Quote (10%) (/api/v1/market/depth)<br/>Detailed Market Quote (1-50) (/api/v1/market/orderBook)<br/>Real Time Price Quotes (/api/v1/market/kline)<br/>Real-Time Transaction Quotes (/api/v1/market/tickers) | 12/s                 |
+| 2. Trade           | Place a Buy Order (/api/v1/order/buy)<br/>Place a Sell Order (/api/v1/order/sell)<br/>Cancel Order (/api/v1/order/cancel)<br/>Batch Cancellation of Orders (/api/v1/order/batchCancel) | 10/s                 |
+| 3. View            | Personal Asset Information (/api/v1/asset/userAssetInfo)<br/>Return Order List (/api/v1/order/list)<br/>Return Detailed Order List (/api/v1/order/details)<br/>Pending Order List (/api/v1/order/openList)<br/>Query Personal Order History (/api/v1/order/history)<br/>Query Personal Trade History (/api/v1/order/tradeHistory)<br/>Supported Currency Pairs List (/api/v1/market/symbolList) | 8/s                  |
 
 ### API Endpoint Definition
 
-#### 1.User Asset Queries
+#### 1. Market Data
 
-##### 1.1 Personal Asset Information
+##### 1.1 Detailed Market Quote (10%)
+
+ Description: 
+
+Obtain top 10% bids and asks for a trade pair.
+
+ Endpoint Path: 
+
+```
+/api/v1/market/depth
+```
+
+ Endpoint Details: 
+
+```
+POST
+```
+
+ Request Pararmeters: 
+
+| Parameter | Mandatory | Description |
+| --------- | --------- | ----------- |
+| symbol    | Yes       | Trade Pair  |
+
+ Response Pararmeters: 
+
+| Parameter  | Description       |
+| ---------- | ----------------- |
+| timestamp  | Timestamp         |
+| result     | Results           |
+| asks       | Ask Offers        |
+| bids       | Bid Offers        |
+| limitPrice | Price Limit       |
+| quantity   | Quantity on Offer |
+
+ Request Sample：  
+
+```
+{
+    "common":{
+        "accesskey" : "1900000109",            // Accesskey
+        "timestamp": "1500000000000",            // Timestamp
+        "sign":"sdfsdfa1231231sdfsdfsd"        // MD5 Signature
+    },
+    "data":{
+        "symbol":"ETC/BTC"                  // Trade Pair
+    }
+}
+
+```
+
+ Response Sample: 
+
+```
+{
+    "code":"1000",
+    "msg":"success",
+    "data":{
+        "timestamp":"1500000000000",
+        "result":{
+                    "asks":[
+                        {
+                          "limitPrice":"123.000000000000000000000000000000",
+                          "quantity":"15.990000000000000000000000000000"
+                        },
+                        ...
+                    ],
+                    "bids":[
+                        {
+                          "limitPrice":"621.000000000000000000000000000000",
+                          "quantity":"0.110000000000000000000000000000"
+                        },
+                        ...
+                    ],
+                   }
+    }
+}
+
+```
+
+------
+
+##### 1.2 Detailed Market Quote (1-50)
+
+ Description: 
+
+Return top 1-50 asks and bids for a trade pair.
+
+ Endpoint Path: 
+
+```
+/api/v1/market/orderBook
+```
+
+ Endpoint Details: 
+
+```
+POST
+```
+
+ Request Pararmeters: 
+
+| Parameter | Mandatory | Description                 |
+| --------- | --------- | --------------------------- |
+| num       | Yes       | Number of results to return |
+| symbol    | Yes       | Trade Pair                  |
+
+ Response Pararmeters: 
+
+| Parameter  | Description       |
+| ---------- | ----------------- |
+| timestamp  | Timestamp         |
+| result     | Results           |
+| asks       | Ask Offers        |
+| bids       | Bid Offers        |
+| limitPrice | Price Limit       |
+| quantity   | Quantity on Offer |
+
+ Request Sample：  
+
+```
+{
+    "common":{
+        "accesskey" : "1900000109",            // Accesskey
+        "timestamp": "1500000000000",            // Timestamp
+        "sign":"sdfsdfa1231231sdfsdfsd"        // MD5 Signature
+    },
+    "data":{
+        "symbol":"ETC/BTC",                  //  Trade Pair
+        "num":"50"                             //  Number of Results
+    }
+}
+
+```
+
+ Response Sample: 
+
+```
+{
+    "code":"1000",
+    "msg":"success",
+    "data":{
+        "timestamp":"1500000000000",
+        "result":{
+                    "asks":[{"limitPrice":"123.00000000","quantity":"161.1300"},...],
+                    "bids":[{"limitPrice":"86.06000000","quantity":"0.7800"},..],
+                   }
+    }
+}
+
+```
+
+------
+
+##### 1.3 Real Time Price Quotes
+
+ Description: 
+
+Returns 5 minutes of "kline" data for a trade pair (Up to 300 latest data points in 5 minute increments.)
+
+ Endpoint Path: 
+
+```
+/api/v1/market/kline
+```
+
+ Endpoint Details: 
+
+```
+POST
+```
+
+ Request Pararmeters: 
+
+| Parameter | Mandatory | Description                              |
+| --------- | --------- | ---------------------------------------- |
+| symbol    | Yes       | Trade Pair                               |
+| num       | Yes       | Data Point Count                         |
+| range     | No        | Kline range(available values:5min,15min,30min,1hour,6hour,12hour,1day),default value:5min |
+
+ Response Pararmeters: 
+
+| Parameter | Description   |
+| --------- | ------------- |
+| timestamp | Timestamp     |
+| result    | Results       |
+| volume    | Volume Traded |
+| high      | Highest Price |
+| low       | Lowest Price  |
+| open      | Opening Price |
+| close     | Closing Price |
+
+ Request Sample：  
+
+```
+{
+    "common":{
+        "accesskey" : "1900000109",            // Accesskey
+        "timestamp": "1500000000000",            // Timestamp
+        "sign":"sdfsdfa1231231sdfsdfsd"        // MD5 Signature
+    },
+    "data":{
+        "symbol":"ETC/BTC",                  //  Trade Piar
+        "num":"300"                            //  Data Points
+    }
+}
+
+```
+
+ Response Sample: 
+
+```
+{
+    "code":"1000",
+    "msg":"success",
+    "data":{
+            "timestamp":"1500000000000",
+            "result":[
+                            {
+                              "close": "0.00205900",
+                              "high": "0.00206080",
+                              "low": "0.00205340",
+                              "open": "0.00205660",
+                              "volume": "100.1218",
+                              "timestamp": "1500000000000"
+                            },
+                            ...
+                      ]
+            }
+}
+
+```
+
+------
+
+##### 1.4 Real-Time Transaction Quotes
+
+ Description: 
+
+Return 50 of the latest transactions for a currency pair.
+
+ Endpoint Path: 
+
+```
+/api/v1/market/tickers
+```
+
+ Endpoint Details: 
+
+```
+POST
+```
+
+ Request Pararmeters: 
+
+| Parameter | Mandatory | Description |
+| --------- | --------- | ----------- |
+| symbol    | Yes       | Trade Pair  |
+
+ Response Pararmeters: 
+
+| Parameter | Description                         |
+| --------- | ----------------------------------- |
+| timestamp | Timestamp                           |
+| result    | Results                             |
+| volume    | Volume Traded                       |
+| dealTime  | Transaction Timestamp               |
+| price     | Transaction Price                   |
+| action    | Order Type (BUY - Buy, SELL - Sell) |
+
+ Request Sample：  
+
+```
+{
+    "common":{
+        "accesskey" : "1900000109",            // Accesskey
+        "timestamp": "1500000000000",            // Timestamp
+        "sign":"sdfsdfa1231231sdfsdfsd"        // MD5 Signature
+    },
+    "data":{
+        "symbol":"ETC/BTC"                  // Trade Pair
+    }
+}
+
+```
+
+ Response Sample: 
+
+```
+{
+    "code":"1000",
+    "msg":"success",
+    "data":{
+            "timestamp":"1500000000000",
+            "result":[
+                  {
+                  "price": "0.00212320",
+                  "tradeType": "SELL",
+                  "volume": "0.3499",
+                  "timestamp": "1500000000000"
+                  },
+                  ...
+             ]
+    }
+}
+
+```
+
+------
+
+#### 2. Trade
+
+##### 2.1 Place a Buy Order
+
+ Description: 
+
+Place a buy order.
+
+ Endpoint Path: 
+
+```
+/api/v1/order/buy
+```
+
+ Endpoint Details: 
+
+```
+POST
+```
+
+ Request Parameters: 
+
+| Parameter  | Mandatory | Description                              |
+| ---------- | --------- | ---------------------------------------- |
+| symbol     | Yes       | Transaction Pair Symbol                  |
+| priceLimit | Yes       | Price Limit(String type)                 |
+| orderType  | Yes       | Order Type MKT- "Market Price"，LMT- "Limit Price" |
+| quantity   | Yes       | Buy Quantity(String type)                |
+| amount     | Yes       | Amount(String type)                      |
+
+```
+Explanation：
+1. If order type is LMT, the API will use "priceLimit" and "quantity". "amount" should be 
+equal to "0" and will not be used.
+2. If order type is MKT, the API will only use "amount". "priceLimit' and "quantity" should 
+be "0" and will not be used.
+
+```
+
+ Response Parameters: 
+
+| Parameter | Description     |
+| --------- | --------------- |
+| timestamp | Timestamp       |
+| result    | Results         |
+| orderNo   | Order Number ID |
+
+Request Sample：  
+
+```
+{
+    "common":{
+        "accesskey" : "1900000109",            // Accesskey
+        "timestamp": "1500000000000",            // Timestamp
+        "sign":"sdfsdfa1231231sdfsdfsd"        // MD5 Signature
+    },
+    "data":{
+        "orderType"："LMT",
+        "symbol":"ETC/BTC",
+        "priceLimit":"12345.67", 
+        "amount":"0",
+        "quantity":"2.34"
+    }
+}
+
+```
+
+ Response Sample: 
+
+```
+{
+    "code":"1000",
+    "msg":"success",
+    "data":{
+            "timestamp":"1500000000000",
+            "result":{
+                        "orderNo":"2134123412" 
+                     }
+            }
+}
+
+```
+
+------
+
+##### 2.2 Place a Sell Order
+
+ Description: 
+
+Place a sell order.
+
+ Endpoint Path: 
+
+```
+/api/v1/order/sell
+```
+
+ Endpoint Details: 
+
+```
+POST
+```
+
+ Request Pararmeters: 
+
+| Parameter  | Mandatory | Description                              |
+| ---------- | --------- | ---------------------------------------- |
+| symbol     | Yes       | Transaction Pair Symbol                  |
+| priceLimit | Yes       | Price Limit(String type)                 |
+| orderType  | Yes       | Order Type MKT- "Market Price"，LMT- "Limit Price" |
+| quantity   | Yes       | Buy Quantity(String type)                |
+| amount     | Yes       | Amount(String type)                      |
+
+```
+Explanation：
+1. For sell orders, "amount" should be equal to "0".
+
+```
+
+ Response Pararmeters: 
+
+| Parameter | Description     |
+| --------- | --------------- |
+| timestamp | Timestamp       |
+| result    | Results         |
+| orderNo   | Order Number ID |
+
+Request Sample：  
+
+```
+{
+    "common":{
+        "accesskey" : "1900000109",            // Accesskey
+        "timestamp": "1500000000000",            // Timestamp
+        "sign":"sdfsdfa1231231sdfsdfsd"        // MD5 Signature
+    },
+    "data":{
+        "orderType"："LMT",
+        "symbol":"ETC/BTC",
+        "priceLimit":"12345.67", 
+        "amount":"0",
+        "quantity":"2.34"
+    }
+}
+
+```
+
+ Response Sample: 
+
+```
+{
+    "code":"1000",
+    "msg":"success",
+    "data":{
+            "timestamp":"1500000000000",
+            "result":{
+                        "orderNo":"2134123412"
+                     }
+           }
+}
+
+```
+
+------
+
+##### 2.3 Cancel Order
+
+ Description: 
+
+Cancel a previously placed order.
+
+ Endpoint Path: 
+
+```
+/api/v1/order/cancel
+```
+
+ Endpoint Details: 
+
+```
+POST
+```
+
+ Request Pararmeters: 
+
+| Parameter | Mandatory | Description     |
+| --------- | --------- | --------------- |
+| orderNo   | Yes       | Order Number ID |
+
+ Response Pararmeters: 
+
+| Parameter | Description                              |
+| --------- | ---------------------------------------- |
+| timestamp | Timestamp                                |
+| result    | Results                                  |
+| operate   | Result Description : "success" or "failure" |
+
+Request Sample：  
+
+```
+{
+    "common":{
+        "accesskey" : "1900000109",            // Accesskey
+        "timestamp": "1500000000000",            // Timestamp
+        "sign":"sdfsdfa1231231sdfsdfsd"        // MD5 Signature
+    },
+    "data":{
+        "orderNo": "12341235123412"           //  Order Number
+    }
+}
+
+```
+
+ Response Sample: 
+
+```
+{
+    "code":"1000",
+    "msg":"success",
+    "data":{
+            "timestamp":"1500000000000",
+            "result":{
+                        "operate":"success"
+                     }
+            }
+}
+
+```
+
+------
+
+##### 2.4 Batch Cancellation of Orders
+
+ Description:  
+
+User Cancels Orders
+
+ Endpoint Path:  
+
+```
+/api/v1/order/batchCancel
+```
+
+ Endpoint Details: 
+
+```
+POST
+```
+
+ Request Parameters:
+
+| Parameter | Mandatory | Description            |
+| --------- | --------- | ---------------------- |
+| orderNo   | Yes       | Order Number to Cancel |
+
+Response Parameters:
+
+| Parameter | Description                              |
+| --------- | ---------------------------------------- |
+| timestamp | System Timestamp (ms)                    |
+| result    | Return Result                            |
+| operate   | Result Description : "success" or "failure" |
+
+ Request Sample： 
+
+```
+{
+    "common":{
+        "accesskey" : "1900000109",            // Accesskey
+        "timestamp": "1500000000000",            // Timestamp
+        "sign":"sdfsdfa1231231sdfsdfsd"        // MD5 Signature
+    },
+    "data":{
+        "orderNoList":"1612930403329875969,1612930403329875970"        //  Order Number
+    }
+}
+
+```
+
+ Return Sample: 
+
+```
+{
+    "code":"1000",
+    "msg":"success",
+    "data":{
+            "timestamp":"1500000000000",
+            "result":{
+                        "failResultList": [
+                            {
+                                "errMsg": "orderNo is invalid",
+                                "orderNo": "1612930403329875969"
+                            }
+                        ],
+                        "successNoList": ["1612930403329875970"]
+                     }
+            }
+}
+
+```
+
+------
+
+#### 3. View
+
+##### 3.1 Personal Asset Information
 
 Description: 
 
@@ -319,302 +901,7 @@ Request Sample：
 }
 ```
 
-------
-
-#### 2. Transactions
-
-##### 2.1 Place a Buy Order
-
- Description: 
-
-Place a buy order.
-
- Endpoint Path: 
-
-```
-/api/v1/order/buy
-```
-
- Endpoint Details: 
-
-```
-POST
-```
-
- Request Parameters: 
-
-| Parameter  | Mandatory | Description                              |
-| ---------- | --------- | ---------------------------------------- |
-| symbol     | Yes       | Transaction Pair Symbol                  |
-| priceLimit | Yes       | Price Limit(String type)                 |
-| orderType  | Yes       | Order Type MKT- "Market Price"，LMT- "Limit Price" |
-| quantity   | Yes       | Buy Quantity(String type)                |
-| amount     | Yes       | Amount(String type)                      |
-
-```
-Explanation：
-1. If order type is LMT, the API will use "priceLimit" and "quantity". "amount" should be 
-equal to "0" and will not be used.
-2. If order type is MKT, the API will only use "amount". "priceLimit' and "quantity" should 
-be "0" and will not be used.
-```
-
- Response Parameters: 
-
-| Parameter | Description     |
-| --------- | --------------- |
-| timestamp | Timestamp       |
-| result    | Results         |
-| orderNo   | Order Number ID |
-
-Request Sample：  
-
-```
-{
-    "common":{
-        "accesskey" : "1900000109",            // Accesskey
-        "timestamp": "1500000000000",            // Timestamp
-        "sign":"sdfsdfa1231231sdfsdfsd"        // MD5 Signature
-    },
-    "data":{
-        "orderType"："LMT",
-        "symbol":"ETC/BTC",
-        "priceLimit":"12345.67", 
-        "amount":"0",
-        "quantity":"2.34"
-    }
-}
-```
-
- Response Sample: 
-
-```
-{
-    "code":"1000",
-    "msg":"success",
-    "data":{
-            "timestamp":"1500000000000",
-            "result":{
-                        "orderNo":"2134123412" 
-                     }
-            }
-}
-```
-
-------
-
-##### 2.2 Place a Sell Order
-
- Description: 
-
-Place a sell order.
-
- Endpoint Path: 
-
-```
-/api/v1/order/sell
-```
-
- Endpoint Details: 
-
-```
-POST
-```
-
- Request Pararmeters: 
-
-| Parameter  | Mandatory | Description                              |
-| ---------- | --------- | ---------------------------------------- |
-| symbol     | Yes       | Transaction Pair Symbol                  |
-| priceLimit | Yes       | Price Limit(String type)                 |
-| orderType  | Yes       | Order Type MKT- "Market Price"，LMT- "Limit Price" |
-| quantity   | Yes       | Buy Quantity(String type)                |
-| amount     | Yes       | Amount(String type)                      |
-
-```
-Explanation：
-1. For sell orders, "amount" should be equal to "0".
-```
-
- Response Pararmeters: 
-
-| Parameter | Description     |
-| --------- | --------------- |
-| timestamp | Timestamp       |
-| result    | Results         |
-| orderNo   | Order Number ID |
-
-Request Sample：  
-
-```
-{
-    "common":{
-        "accesskey" : "1900000109",            // Accesskey
-        "timestamp": "1500000000000",            // Timestamp
-        "sign":"sdfsdfa1231231sdfsdfsd"        // MD5 Signature
-    },
-    "data":{
-        "orderType"："LMT",
-        "symbol":"ETC/BTC",
-        "priceLimit":"12345.67", 
-        "amount":"0",
-        "quantity":"2.34"
-    }
-}
-```
-
- Response Sample: 
-
-```
-{
-    "code":"1000",
-    "msg":"success",
-    "data":{
-            "timestamp":"1500000000000",
-            "result":{
-                        "orderNo":"2134123412"
-                     }
-           }
-}
-```
-
-------
-
-##### 2.3 Cancel Order
-
- Description: 
-
-Cancel a previously placed order.
-
- Endpoint Path: 
-
-```
-/api/v1/order/cancel
-```
-
- Endpoint Details: 
-
-```
-POST
-```
-
- Request Pararmeters: 
-
-| Parameter | Mandatory | Description     |
-| --------- | --------- | --------------- |
-| orderNo   | Yes       | Order Number ID |
-
- Response Pararmeters: 
-
-| Parameter | Description                              |
-| --------- | ---------------------------------------- |
-| timestamp | Timestamp                                |
-| result    | Results                                  |
-| operate   | Result Description : "success" or "failure" |
-
-Request Sample：  
-
-```
-{
-    "common":{
-        "accesskey" : "1900000109",            // Accesskey
-        "timestamp": "1500000000000",            // Timestamp
-        "sign":"sdfsdfa1231231sdfsdfsd"        // MD5 Signature
-    },
-    "data":{
-        "orderNo": "12341235123412"           //  Order Number
-    }
-}
-```
-
- Response Sample: 
-
-```
-{
-    "code":"1000",
-    "msg":"success",
-    "data":{
-            "timestamp":"1500000000000",
-            "result":{
-                        "operate":"success"
-                     }
-            }
-}
-```
-
-------
-
-##### 2.4 Batch Cancellation of Orders
-
- Description:  
-
-User Cancels Orders
-
- Endpoint Path:  
-
-```
-/api/v1/order/batchCancel
-```
-
- Endpoint Details: 
-
-```
-POST
-```
-
- Request Parameters:
-
-| Parameter | Mandatory | Description            |
-| --------- | --------- | ---------------------- |
-| orderNo   | Yes       | Order Number to Cancel |
-
-Response Parameters:
-
-| Parameter | Description                              |
-| --------- | ---------------------------------------- |
-| timestamp | System Timestamp (ms)                    |
-| result    | Return Result                            |
-| operate   | Result Description : "success" or "failure" |
-
- Request Sample： 
-
-```
-{
-    "common":{
-        "accesskey" : "1900000109",            // Accesskey
-        "timestamp": "1500000000000",            // Timestamp
-        "sign":"sdfsdfa1231231sdfsdfsd"        // MD5 Signature
-    },
-    "data":{
-        "orderNoList":"1612930403329875969,1612930403329875970"        //  Order Number
-    }
-}
-```
-
- Return Sample: 
-
-```
-{
-    "code":"1000",
-    "msg":"success",
-    "data":{
-            "timestamp":"1500000000000",
-            "result":{
-                        "failResultList": [
-                            {
-                                "errMsg": "orderNo is invalid",
-                                "orderNo": "1612930403329875969"
-                            }
-                        ],
-                        "successNoList": ["1612930403329875970"]
-                     }
-            }
-}
-```
-
-------
-
-##### 2.5 Return Order List
+##### 3.2 Return Order List
 
  Description: 
 
@@ -671,6 +958,7 @@ Request Sample：
         "orderNoList":"1234123412,1234223452"  //  Order Number List
     }
 }
+
 ```
 
  Response Sample: 
@@ -702,11 +990,12 @@ Request Sample：
                     ]
             }
 }
+
 ```
 
 ------
 
-##### 2.6 Return Detailed Order List
+##### 3.3 Return Detailed Order List
 
  Description: 
 
@@ -771,6 +1060,7 @@ POST
     }
 }
 
+
 ```
 
  Response Sample: 
@@ -812,11 +1102,12 @@ POST
             }
 }
 
+
 ```
 
 ------
 
-##### 2.7 Pending Order List
+##### 3.4 Pending Order List
 
  Description: 
 
@@ -862,6 +1153,7 @@ POST
 	"num":"1000" // Number of Results
 	}
 }
+
 ```
 
  Response Sample: 
@@ -880,11 +1172,12 @@ POST
 		]
 	}
 }
+
 ```
 
 ------
 
-##### 2.8 Query Personal Order History
+##### 3.5 Query Personal Order History
 
  Description: 
 
@@ -956,6 +1249,7 @@ Request Sample：
       	"withTrade":"true"  //  Return the Transaction Details of Corresponding Orders or Not?
     }
 }
+
 ```
 
  Return Sample: 
@@ -1008,9 +1302,10 @@ Request Sample：
                     ]
             }
 }
+
 ```
 
-##### 2.9 Query Personal Trade History
+##### 3.6 Query Personal Trade History
 
   Description: 
 
@@ -1071,6 +1366,7 @@ Response Parameters:
       	"withTrade":"true" //  Return the Transaction Details of Corresponding Orders or Not?
     }
 }
+
 ```
 
  Return Sample:: 
@@ -1100,316 +1396,10 @@ Response Parameters:
                     ]
             }
 }
-```
-
-------
-
-
-
-#### 3.Quotes
-
-##### 3.1 Detailed Market Quote (10%)
-
- Description: 
-
-Obtain top 10% bids and asks for a trade pair.
-
- Endpoint Path: 
 
 ```
-/api/v1/market/depth
-```
 
- Endpoint Details: 
-
-```
-POST
-```
-
- Request Pararmeters: 
-
-| Parameter | Mandatory | Description |
-| --------- | --------- | ----------- |
-| symbol    | Yes       | Trade Pair  |
-
- Response Pararmeters: 
-
-| Parameter  | Description       |
-| ---------- | ----------------- |
-| timestamp  | Timestamp         |
-| result     | Results           |
-| asks       | Ask Offers        |
-| bids       | Bid Offers        |
-| limitPrice | Price Limit       |
-| quantity   | Quantity on Offer |
-
- Request Sample：  
-
-```
-{
-    "common":{
-        "accesskey" : "1900000109",            // Accesskey
-        "timestamp": "1500000000000",            // Timestamp
-        "sign":"sdfsdfa1231231sdfsdfsd"        // MD5 Signature
-    },
-    "data":{
-        "symbol":"ETC/BTC"                  // Trade Pair
-    }
-}
-```
-
- Response Sample: 
-
-```
-{
-    "code":"1000",
-    "msg":"success",
-    "data":{
-        "timestamp":"1500000000000",
-        "result":{
-                    "asks":[
-                        {
-                          "limitPrice":"123.000000000000000000000000000000",
-                          "quantity":"15.990000000000000000000000000000"
-                        },
-                        ...
-                    ],
-                    "bids":[
-                        {
-                          "limitPrice":"621.000000000000000000000000000000",
-                          "quantity":"0.110000000000000000000000000000"
-                        },
-                        ...
-                    ],
-                   }
-    }
-}
-```
-
-------
-
-##### 3.2 Detailed Market Quote (1-50)
-
- Description: 
-
-Return top 1-50 asks and bids for a trade pair.
-
- Endpoint Path: 
-
-```
-/api/v1/market/orderBook
-```
-
- Endpoint Details: 
-
-```
-POST
-```
-
- Request Pararmeters: 
-
-| Parameter | Mandatory | Description                 |
-| --------- | --------- | --------------------------- |
-| num       | Yes       | Number of results to return |
-| symbol    | Yes       | Trade Pair                  |
-
- Response Pararmeters: 
-
-| Parameter  | Description       |
-| ---------- | ----------------- |
-| timestamp  | Timestamp         |
-| result     | Results           |
-| asks       | Ask Offers        |
-| bids       | Bid Offers        |
-| limitPrice | Price Limit       |
-| quantity   | Quantity on Offer |
-
- Request Sample：  
-
-```
-{
-    "common":{
-        "accesskey" : "1900000109",            // Accesskey
-        "timestamp": "1500000000000",            // Timestamp
-        "sign":"sdfsdfa1231231sdfsdfsd"        // MD5 Signature
-    },
-    "data":{
-        "symbol":"ETC/BTC",                  //  Trade Pair
-        "num":"50"                             //  Number of Results
-    }
-}
-```
-
- Response Sample: 
-
-```
-{
-    "code":"1000",
-    "msg":"success",
-    "data":{
-        "timestamp":"1500000000000",
-        "result":{
-                    "asks":[{"limitPrice":"123.00000000","quantity":"161.1300"},...],
-                    "bids":[{"limitPrice":"86.06000000","quantity":"0.7800"},..],
-                   }
-    }
-}
-```
-
-------
-
-##### 3.3 Real Time Price Quotes
-
- Description: 
-
-Returns 5 minutes of "kline" data for a trade pair (Up to 300 latest data points in 5 minute increments.)
-
- Endpoint Path: 
-
-```
-/api/v1/market/kline
-```
-
- Endpoint Details: 
-
-```
-POST
-```
-
- Request Pararmeters: 
-
-| Parameter | Mandatory | Description                              |
-| --------- | --------- | ---------------------------------------- |
-| symbol    | Yes       | Trade Pair                               |
-| num       | Yes       | Data Point Count                         |
-| range     | No        | Kline range(available values:5min,15min,30min,1hour,6hour,12hour,1day),default value:5min |
- Response Pararmeters: 
-
-| Parameter | Description   |
-| --------- | ------------- |
-| timestamp | Timestamp     |
-| result    | Results       |
-| volume    | Volume Traded |
-| high      | Highest Price |
-| low       | Lowest Price  |
-| open      | Opening Price |
-| close     | Closing Price |
-
- Request Sample：  
-
-```
-{
-    "common":{
-        "accesskey" : "1900000109",            // Accesskey
-        "timestamp": "1500000000000",            // Timestamp
-        "sign":"sdfsdfa1231231sdfsdfsd"        // MD5 Signature
-    },
-    "data":{
-        "symbol":"ETC/BTC",                  //  Trade Piar
-        "num":"300"                            //  Data Points
-    }
-}
-```
-
- Response Sample: 
-
-```
-{
-    "code":"1000",
-    "msg":"success",
-    "data":{
-            "timestamp":"1500000000000",
-            "result":[
-                            {
-                              "close": "0.00205900",
-                              "high": "0.00206080",
-                              "low": "0.00205340",
-                              "open": "0.00205660",
-                              "volume": "100.1218",
-                              "timestamp": "1500000000000"
-                            },
-                            ...
-                      ]
-            }
-}
-```
-
-------
-
-##### 3.4 Real-Time Transaction Quotes
-
- Description: 
-
-Return 50 of the latest transactions for a currency pair.
-
- Endpoint Path: 
-
-```
-/api/v1/market/tickers
-```
-
- Endpoint Details: 
-
-```
-POST
-```
-
- Request Pararmeters: 
-
-| Parameter | Mandatory | Description |
-| --------- | --------- | ----------- |
-| symbol    | Yes       | Trade Pair  |
-
- Response Pararmeters: 
-
-| Parameter | Description                         |
-| --------- | ----------------------------------- |
-| timestamp | Timestamp                           |
-| result    | Results                             |
-| volume    | Volume Traded                       |
-| dealTime  | Transaction Timestamp               |
-| price     | Transaction Price                   |
-| action    | Order Type (BUY - Buy, SELL - Sell) |
-
- Request Sample：  
-
-```
-{
-    "common":{
-        "accesskey" : "1900000109",            // Accesskey
-        "timestamp": "1500000000000",            // Timestamp
-        "sign":"sdfsdfa1231231sdfsdfsd"        // MD5 Signature
-    },
-    "data":{
-        "symbol":"ETC/BTC"                  // Trade Pair
-    }
-}
-```
-
- Response Sample: 
-
-```
-{
-    "code":"1000",
-    "msg":"success",
-    "data":{
-            "timestamp":"1500000000000",
-            "result":[
-                  {
-                  "price": "0.00212320",
-                  "tradeType": "SELL",
-                  "volume": "0.3499",
-                  "timestamp": "1500000000000"
-                  },
-                  ...
-             ]
-    }
-}
-```
-
-------
-
-##### 3.5 Supported Currency Pairs List
+##### 3.7 Supported Currency Pairs List
 
  Description: 
 
@@ -1438,10 +1428,10 @@ POST
 | timestamp      | Timestamp                                |
 | result         | Results                                  |
 | symbol         | Trade Pair                               |
-| quantityMin    | Minimum Transaction Quantity(e.g.The quantityMin of "BTC/USD" is the minimum quantity of BTC)             |
-| quantityMax    | Maximum Transaction Quantity(e.g.The quantityMax of "BTC/USD" is the maximum quantity of BTC)             |
-| priceMin       | Minimum Transaction Price(e.g.The priceMin of "BTC/USD" is the minimum quantity of USD)|
-| priceMax       | Maximum Transaction Price(e.g.The priceMax of "BTC/USD" is the maximum quantity of USD)|
+| quantityMin    | Minimum Transaction Quantity(e.g.The quantityMin of "BTC/USD" is the minimum quantity of BTC) |
+| quantityMax    | Maximum Transaction Quantity(e.g.The quantityMax of "BTC/USD" is the maximum quantity of BTC) |
+| priceMin       | Minimum Transaction Price(e.g.The priceMin of "BTC/USD" is the minimum quantity of USD) |
+| priceMax       | Maximum Transaction Price(e.g.The priceMax of "BTC/USD" is the maximum quantity of USD) |
 | deviationRatio | Maximum Deviation Ratio in Transaction Price |
 
  Request Sample： 
@@ -1490,9 +1480,9 @@ POST
 }
 ```
 
-
-
 ------
+
+
 
 ## Contact Us
 
